@@ -63,8 +63,9 @@ jobs:
             } | Sort-Object -Unique
             Write-Output "Folder changed under the packages: $folder"
           }
-      
+
           echo "folder=$folder" >> $env:GITHUB_OUTPUT
+          echo "only_metadata=$(-not $packageChanged)" >> $env:GITHUB_OUTPUT
 
   test:
     runs-on: windows-latest
@@ -89,6 +90,7 @@ jobs:
           args: upgrade choco-nuspec-checker chocolatey-au curl -y
 
       - name: Run powershell scripts
+        if: ${{ !(github.event_name == 'pull_request' && needs.detect.outputs.only_metadata == 'True') }}
         shell: pwsh
         run: |
           .\test.ps1 ${{ needs.detect.outputs.folder }}
