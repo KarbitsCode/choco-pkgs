@@ -29,6 +29,7 @@ jobs:
       actions: write
     outputs:
       folder: ${{ steps.detect.outputs.folder }}
+      only_metadata: ${{ steps.detect.outputs.only_metadata }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7.0.1
